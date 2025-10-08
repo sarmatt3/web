@@ -1,0 +1,123 @@
+*{
+    font-family: Arial;
+}
+#tours{
+    text-align: left;
+}
+.tour{
+    width: 30%;
+    border:2px solid #0095c6 ;
+    border-radius: 15px;
+    text-align: center;
+    
+    padding: 5px;
+    margin: 3px;
+    float: left;
+}
+
+ .tour img{
+    width: auto;
+    height: 150px;
+    border-radius: 15px;
+}
+
+div.tour a{
+    text-decoration: none;
+    background-color: #1cc6ff;
+    border-radius: 15px;
+    padding: 3px;
+    color: #ffffff;
+    box-shadow: 20px 0 20px -20px #000 inset -20px 0 20px -20px #000 inset;
+}
+
+#content{
+    width: 80%;
+    border: none;
+    margin: auto;
+
+}
+
+header, footer{
+    background-color: #00a7de;
+    color: white;
+    padding: 1em;
+    text-align: center;
+    clear: left;
+    border-radius: 15px;
+    font-size: 25px;
+}
+
+nav{
+    height: 20px;
+    border: solid #0095c6;
+    padding: 1em;
+    text-align: center;
+    border-radius: 15px;
+    margin-top: 10px;
+}
+
+nav a {
+    padding: 1em;
+    text-decoration: none;
+    color:#0095c6;
+    font-size: 15px;
+    transition: color, 0.5s ease-in-out;
+}
+
+#main{
+    padding: 3em;
+    text-align: justify;
+    
+}
+
+#logo img {
+    float: left;
+    height: 90px;
+    border-radius: 15px;
+
+}
+table#form, #tours{
+    width: 80%;
+    margin: auto;
+    text-align: left;
+    border: 2px solid #0095c6;
+    border-radius: 15px;
+}
+
+table#form, #tours td{
+    text-align: left;
+    border: 2px solid #0095c6;
+    padding: 10px;
+    border-radius: 15px;
+    font-size: 30px;
+}
+
+input, textarea{
+    width: 100%;
+    margin: auto;
+    height: 100%;
+    background-color: #ccf2ff87;
+    border: 1px solid #1cc6ff;
+    border-radius: 15px;
+    font-size: 30px;
+    transition: background-color, 0.5s ease-in-out;
+    transition: color, 0.5s ease-in-out;
+}
+
+#main p, li, ul{
+    font-size: 25px;
+}
+
+nav a:hover{
+    color: black;
+}
+
+input:focus, textarea:focus{
+    border: 2px solid #00ffeef6;
+}
+
+#send:hover{
+    background-color: #1cc6ff;
+    color: aliceblue;
+    
+}

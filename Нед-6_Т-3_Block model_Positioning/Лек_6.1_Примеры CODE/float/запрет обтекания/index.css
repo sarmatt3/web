@@ -1,0 +1,11 @@
+div {
+    width: 200px;
+    height: 200px;
+    margin-right: 15px;
+    border: 1px solid #000;
+    float: left;
+}
+h1 {
+    border: 1px solid #f00;    
+    clear: both;
+}

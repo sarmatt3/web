@@ -1,0 +1,29 @@
+/*чем более уточняющий селектор, тем он более специфичен и тем выше его приоритет*/
+
+body > form[action="formHandler.php"] input#myinput[type="text"][required] {
+    background: #66512c;
+}
+
+form[action="formHandler.php"] input#myinput[type="text"][required] {
+    background: #4cae4c;
+}
+
+form[action="formHandler.php"] input[type="text"][required] {
+    background: #000;
+}
+
+form[action="formHandler.php"] input[type="text"] {
+    background: red;
+}
+
+form[action="formHandler.php"] input {
+    background: #3fccfd;
+}
+
+form input {
+    background: #fff51f;
+}
+
+input {
+    background: #2e6da4;
+}

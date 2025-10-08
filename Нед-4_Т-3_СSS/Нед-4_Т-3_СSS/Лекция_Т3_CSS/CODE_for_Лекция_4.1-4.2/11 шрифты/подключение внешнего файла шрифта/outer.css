@@ -1,0 +1,9 @@
+@font-face {
+  font-family: "Chasing Embers One";
+  src: url('fonts/Chasing_Embers_One.otf');
+}
+
+body {
+  font-family: "Chasing Embers One", sans-serif;
+  font-size: 46px;
+}

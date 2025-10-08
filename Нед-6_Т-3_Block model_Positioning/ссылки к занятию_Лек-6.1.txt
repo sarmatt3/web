@@ -1,0 +1,14 @@
+здесь можно поэкспериментировать со свойствами  "flexbox"
+	http://html5.by/blog/flexbox/
+
+Игра ддля изучения CSS flexbox - Flexbox Froggy: 
+https://flexboxfroggy.com/#ru
+
+расширение web developer для chrome
+	https://chrome.google.com/webstore/detail/web-developer/bfbameneiokkgbdmiekhjnmfkcnldhhm?hl=ru
+
+Генератор градиентов
+	http://www.colorzilla.com/gradient-editor/
+
+Выбор цвета
+	colorscheme.ru

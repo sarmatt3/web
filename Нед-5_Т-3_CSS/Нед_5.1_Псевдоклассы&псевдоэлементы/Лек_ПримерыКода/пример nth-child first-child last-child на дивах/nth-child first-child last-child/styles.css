@@ -1,0 +1,48 @@
+.main {
+    width: 960px;
+    margin: 20px auto 0 auto;
+}
+
+.container {
+    width: 100%;
+    float: left;
+    background: #cbd3ff;
+}
+
+.container:active {
+    width: 100%;
+    float: left;
+    background: #0026ff;
+}
+
+.productUnit {
+    width: 30%;
+    float: left;
+    margin-right: 5%;
+    height: 200px;
+    background: #ccc;
+    margin-bottom: 20px;
+}
+
+.productUnit:hover {
+    width: 30%;
+    float: left;
+    margin-right: 5%;
+    height: 200px;
+    background: #000000;
+    margin-bottom: 20px;
+}
+
+.productUnit:nth-child(3n) {
+    margin-right: 0;
+}
+
+.productUnit:first-child {
+    background: #cc523c;
+}
+
+.productUnit:last-child {
+    background: #bc5acc;
+}
+
+

@@ -1,0 +1,13 @@
+p {color: red;font-size: 20px;}
+
+h1
+{
+  color: blueviolet;
+  font-variant: small-caps;
+}
+
+/*предпочтительный вариант*/
+strong {
+  text-decoration: underline;
+  font-style: italic;
+}

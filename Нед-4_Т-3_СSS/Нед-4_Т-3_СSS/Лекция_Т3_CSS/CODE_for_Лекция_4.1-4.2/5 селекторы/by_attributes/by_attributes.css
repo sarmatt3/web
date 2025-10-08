@@ -1,0 +1,13 @@
+img {
+  width: 200px;
+  
+}
+
+img[alt="flower"] {
+  border-radius: 50%;
+}
+
+input[type="text"] {
+  width: 50%;
+  height: 50px;
+}

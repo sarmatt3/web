@@ -1,0 +1,135 @@
+#content{
+    width: 80%;
+    border: none;
+    margin: auto;
+    font-size: normal;
+    font-style: normal;
+    font-family: Verdana;
+    font-weight: bold;
+    text-align: center;
+
+}
+
+header, footer{
+    background-color: #00a7de;
+    color: white;
+    padding: 1em;
+    text-align: center;
+    clear: left;
+    border-radius: 15px;
+    font-size: 25px;
+}
+nav{
+    height: 20px;
+    border: solid #0095c6;
+    padding: 1em;
+    text-align: center;
+    border-radius: 15px;
+    margin-top: 10px;
+}
+
+nav a {
+    padding: 1em;
+    text-decoration: none;
+    color: #0095c6;
+    transition: all 0.5s;
+}
+
+#main{
+    padding: 1em;
+    font-weight: normal;
+    text-align: justify;
+    
+    
+}
+
+#logo img {
+    float: left;
+    height: 90px;
+    border-radius: 15px;
+    
+}
+table#form{
+    width: 80%;
+    margin: auto;
+    text-align: left;
+    border: 2px solid #0095c6;
+    border-radius: 15px;
+}
+table#form td{
+    text-align: left;
+    border: 2px solid #0095c6;
+    padding: 10px;
+    border-radius: 15px;
+    font-size: 30px;
+}
+table#tours{
+    width: 80%;
+    margin: auto;
+    text-align: left;
+    border: 2px solid #0095c6;
+    border-radius: 15px;
+}
+table#tours td{
+    text-align: left;
+    border: 2px solid #0095c6;
+    padding: 10px;
+    border-radius: 15px;
+    font-size: 30px;
+}
+input, textarea, #button{
+    width: 100%;
+    margin: auto;
+    height: 100%;
+    background-color: #ccf2ff87;
+    border: 1px solid #1cc6ff;
+    border-radius: 15px;
+    font-size: 30px;
+    transition: all 0.5s;
+
+}
+#main p, ul, li{
+    font-size: 25px;
+}
+
+#tours{
+    text-align: left;
+    
+
+}
+
+
+
+.tour{
+    width: 30%;
+    border: 2px solid #0095c6;
+    text-align: center;
+    padding: 5px;
+    margin: 3px;
+    float: left;
+    border-radius: 15px;
+    background-color: #ccf2ff87;
+}
+
+.tour img{
+    width: 90%;
+    height: auto;
+    border-radius: 15px;
+    margin: 5px;
+}
+.tour a{
+    background-color: #0008ff;
+    color: #ffffff;
+    border-radius: 15px;
+    padding: 5px 10px 5px 10px;
+    margin: 15px;
+}
+
+#button:hover{
+    background-color: #1cc6ff;
+    color: #ffffff;
+}
+
+nav a:hover{
+    color: #000000;
+}

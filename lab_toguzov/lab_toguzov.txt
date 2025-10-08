@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post" action="*">
+        <legend>КОНТАКТНАЯ ИНФОРМАЦИЯ</legend>
+        <fieldset>
+            <table>
+                <tr><td><label>Имя</label></td><td><input type="text" name="name"></td></tr>
+                <tr><td><label>Телефон</label></td><td><input type="tel" name="name"></td></tr>
+                <tr><td><label>E-mail</label></td><td><input type="email" name="mail"></td></tr>
+                <tr><td><label>Дата посещения</label></td><td><input type="date" name="date_of_pos"></td></tr>
+            </table>
+        
+        </fieldset>
+    </form>
+    <form method="post" action="*">
+        <legend>ПЕРСОНАЛЬНАЯ ИНФОРМАЦИЯ</legend>
+        <fieldset>
+            <table>
+                <tr><td><label>Возраст</label></td><td><input type="number" min="1" max="100" name="age"></td></tr>
+                <tr><td><label>Любимая кухня</label></td>
+                    <td>
+                    
+                    <select>
+                        <option value="val1">Русская</option>
+                        <option value="val2">Италианская</option>
+                        <option value="val3">Японская</option>
+                        <option value="val4"></option>
+                    </select>
+                    </td>
+                </tr>
+                <tr><td><label>Какие блюда Вы бы хотели увидеть в меню</label></td><td><input type="" name="comment"></td></tr>
+                <tr><td><label>Дфтф посещения</label></td><td><input type="date" name="date_of_pos"></td></tr>
+            </table>
+        
+        </fieldset>
+    </form>
+</body>
+</html>

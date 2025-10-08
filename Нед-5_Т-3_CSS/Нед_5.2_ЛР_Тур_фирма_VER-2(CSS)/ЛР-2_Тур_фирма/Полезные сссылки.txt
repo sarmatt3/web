@@ -1,0 +1,13 @@
+Атрибуты шрифта и другие параметры текста:
+http://htmlbook.ru/content/svoystva-teksta
+-------------------------
+Коды цвета: 
+https://colorscheme.ru/html-colors.html
+------------------------------
+Для тени
+Интерактивный пример для свойства box-shadow:
+https://developer.mozilla.org/ru/docs/Web/CSS/box-shadow
+-----------------------------------------
+Правильное масштабирование картинок
+Интерактивный пример для свойства fit-cover:
+https://develoрer.mozilla.org/ru/docs/Web/CSS/object-fit#cover

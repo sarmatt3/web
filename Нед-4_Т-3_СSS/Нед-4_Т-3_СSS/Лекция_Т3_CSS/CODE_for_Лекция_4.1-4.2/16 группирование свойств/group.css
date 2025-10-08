@@ -1,0 +1,13 @@
+h1, h3, p {
+    text-align: center;
+    color: blue;
+}
+h1 {
+    font-family: Verdana, sans-serif;
+}
+h3 {
+    font-family: Arial, sans-serif;
+}
+p {
+    font-size: 12px;
+}

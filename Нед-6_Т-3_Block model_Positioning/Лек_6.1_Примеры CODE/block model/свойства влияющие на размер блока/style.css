@@ -1,0 +1,47 @@
+﻿div {
+    width: 300px;
+    height: 100px;
+    padding: 10px 15px 20px 25px;
+    /*
+    эти паддинги можно также заменить на
+    padding-top: 10px;
+    padding-right: 15px;
+    padding-bottom: 20px;
+    padding-left: 25px;
+    */
+
+    margin-top: 40px;
+    margin-left: 15px;
+    margin-bottom: 20px;
+    margin-right: 30px;
+    /*
+    эти маржины вверху можно заменить на
+    margin: 40px 30px 20px 15px;
+    */
+    border: 2px solid black;
+    /*outline: 30px solid #000;*/
+    background: #ccc;
+    box-sizing: border-box;
+    /* box-sizing:content-box; */
+
+
+    /*
+    =================ЗАМЕЧАНИЕ
+    {
+    box-sizing: content-box|border-box;
+    }
+    Это правило означает, что все элементы в HTML 
+    не будут добавлять внутренние отступы и границы 
+    к итоговой ширине
+    Ширина блока определяется только контентом внутри 
+    или значениями width/height
+
+    {
+    box-sizing: content-box ;
+    }
+    content-box — значение ПО УМОЛЧАНИЮ. 
+    Значения padding и border БУДУТ ДОБАВЛЕНЫ к ширине блока
+    ==========
+    */
+     
+}

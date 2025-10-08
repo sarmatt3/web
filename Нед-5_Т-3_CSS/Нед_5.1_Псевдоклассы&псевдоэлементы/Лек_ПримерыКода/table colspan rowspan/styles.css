@@ -1,0 +1,22 @@
+table {
+    /* border-collapse: collapse; */
+    border-collapse: separate;
+      border-spacing: 5px 15px;   
+      
+}
+
+table th,
+table td {  
+    
+    border: 1px solid black;
+    vertical-align: middle;
+    height: 50px;
+    text-align: center;
+}
+
+.custom-padding {
+
+    padding: 30px 15px;
+}
+
+

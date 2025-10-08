@@ -1,0 +1,17 @@
+body {
+    width: 100%;
+    height: 100%;
+}
+
+#table-cell {
+    display: table-cell;
+    width: 500px;
+    height: 300px;
+    vertical-align: middle;
+    /* vertical-align:bottom; */
+    background: #ccc;
+}
+
+#table-cell p {
+    background: #5ccc8d;
+}

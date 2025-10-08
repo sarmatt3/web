@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>АНКЕТА ПОСИТИТЕЛЯ РЕСТОРАНА</h1>
+        <form method="post" action="*">
+            <legend>КОНТАКТНАЯ ИНФОРМАЦИЯ</legend>
+            <fieldset>
+                <table>
+                    <tr><td><label>Имя</label></td><td><input type="text" name="name"></td></tr>
+                    <tr><td><label>Телефон</label></td><td><input type="tel" name="name"></td></tr>
+                    <tr><td><label>E-mail</label></td><td><input type="email" name="mail"></td></tr>
+                    <tr><td><label>Дата посещения</label></td><td><input type="date" name="date_of_pos"></td></tr>
+                </table>
+            
+            </fieldset>
+        </form>
+        <form method="post" action="*">
+            <legend>ПЕРСОНАЛЬНАЯ ИНФОРМАЦИЯ</legend>
+            <fieldset>
+                <table>
+                    <tr><td><label>Возраст</label></td><td><input type="number" min="1" max="100" name="age"></td></tr>
+                    <tr><td><label>Любимая кухня</label></td>
+                        <td>
+                        
+                        <select>
+                            <option value="val1">Русская</option>
+                            <option value="val2">Италианская</option>
+                            <option value="val3">Японская</option>
+                            <option value="val4"></option>
+                        </select>
+                        </td>
+                    </tr>
+                    <tr><td><label>Какие блюда Вы бы хотели увидеть в меню</label></td><td><textarea rows="5" col="20" name="comment"></textarea></td></tr>
+                    
+                </table>
+            
+            </fieldset>
+
+        </form>
+        <form method="post" action="*">
+            <legend>ОЦЕНКА НАШЕГО ЗАВЕДЕНИЯ</legend>
+            <fieldset>
+                <table>
+                    <tr><td><h2>Почему Вы выбрали наше заведение?</h2></td></tr>
+                    <tr><td><input type="radio" name="radio"><label for="radio">Недалеко от дома/работы</label></td>
+                    <tr><td><input type="radio" name="radio"><label for="radio">Увидел рекламу</label></td>
+                    <tr><td><input type="radio" name="radio"><label for="radio">Посоветовали</label></td>
+                    <tr><td><input type="radio" name="radio"><label for="radio">Оптимальное соотношение цены и качества</label></td>
+                    <tr><td><h2>Вы будете рекомендовать наше заведение своим знакомым?</h2></td></tr>
+                    <tr><td><input type="radio" name="radio1"><label for="radio1">Да</label></td>
+                    <tr><td><input type="radio" name="radio1"><label for="radio1">Нет</label></td>
+                </table>
+        
+            
+            </fieldset>
+            
+        </form>
+        <button type="submit" name="submit">Отправить</button>
+    </div>
+</body>
+</html>

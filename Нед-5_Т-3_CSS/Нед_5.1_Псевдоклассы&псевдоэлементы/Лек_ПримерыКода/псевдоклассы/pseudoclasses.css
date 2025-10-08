@@ -1,0 +1,27 @@
+a:link {
+    color: yellow;
+}
+
+a:hover {
+    color: red;
+    font-size: 45px;
+}
+
+a:active {
+    color: #22DA5F;
+}
+
+a:visited {
+    color: black;
+}
+
+input:hover{
+    background: #bd5acc3c;
+    border: 2px solid #bc5acc;
+}
+input:focus {
+    background: #bd5accb4;
+    height: 100px;
+    color: #ffffff;
+    
+}

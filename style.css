@@ -1,0 +1,68 @@
+div{
+    padding: 15px;
+    margin: 15px;
+}
+
+fieldset{
+    margin-bottom: 15px;
+    border-radius: 15px;
+    border: 2px solid white;
+}
+
+body{
+    background-color: black;
+
+}
+
+h2{
+    color: white;
+
+}
+
+legend{
+    color: white;
+    font-size: 22px;
+
+}
+
+label{
+    font-size: 22px;
+    color: white;
+    margin-left: 15px;
+}
+
+input{
+    border-radius: 15px;
+    height: max-content;
+    font-size: 22px;
+    margin-bottom: 15px;
+    padding: 15px;
+}
+
+textarea{
+    border-radius: 15px;
+    height: max-content;
+    font-size: 22px;
+    padding: 15px;
+    margin-left: 15px;
+}
+
+select{
+    border-radius: 15px;
+    height: max-content;
+    font-size: 22px;
+    width: 250px;
+    margin-bottom: 15px;
+    padding: 15px;
+}
+
+button{
+    background-color: white;
+    border-radius: 15px;
+    color: black;
+    font-size: 22px;
+    padding: 15px;
+}
+h1{
+    color: white;
+}

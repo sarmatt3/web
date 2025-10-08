@@ -1,0 +1,15 @@
+.one {
+  font-style: italic;
+}
+
+.two {
+  font-variant: small-caps;
+}
+
+.three {
+  font-weight: bold;
+}
+
+.four {
+  font: bold 24px Arial, Verdana;
+}

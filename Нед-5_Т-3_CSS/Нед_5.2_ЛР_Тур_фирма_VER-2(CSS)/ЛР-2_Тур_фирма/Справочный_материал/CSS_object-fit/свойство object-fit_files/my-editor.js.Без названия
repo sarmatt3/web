@@ -1,0 +1,302 @@
+class CodeEditor extends HTMLElement {
+  constructor() {
+    super();
+
+    this.initTemplate();
+    this.initShadowDom();
+    this.initElements();
+    this.setActiveView(this.getAttribute('active-view'));
+  }
+
+  initTemplate() {
+    this.template = document.createElement('template');
+    this.template.innerHTML = `
+      <link rel="stylesheet" href="https://assets.htmlacademy.ru/css/core.v219.css">
+      <link rel="stylesheet" href="https://assets.htmlacademy.ru/css/text.v103.css">
+      <style>
+        .radio-button-group {
+          margin-top: 20px;
+        }
+        .editor-container {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: stretch;
+        }
+        .editor-input {
+          flex: 1;
+          margin-right: 10px;
+        }
+        .editor-output {
+          flex: 1;
+        }
+
+        #htmlInput, #cssInput, .embed-code {
+          width: 100%;
+          height: 310px;
+          font-family: 'Ubuntu Mono', monospace;
+          font-size: 18px;
+          resize: none;
+        }
+
+
+        #output {
+          display: block;
+          width: 100%;
+          max-width: 100%;
+          height: 300px;
+          border: none;
+        }
+      </style>
+      <div class="radio-button-group">
+          <label class="radio-button">
+              <input class="radio-button__input" type="radio" name="toggle" data-view="html">
+              <span class="radio-button__text">HTML</span>
+          </label>
+          <label class="radio-button">
+              <input class="radio-button__input" type="radio" name="toggle" data-view="css" checked>
+              <span class="radio-button__text">CSS</span>
+          </label>
+      </div>
+      <div class="editor-container">
+          <div class="editor-input">
+              <textarea id="htmlInput" placeholder="Введите HTML-код и результат появится справа."></textarea>
+              <textarea id="cssInput" placeholder="p {color: red;}"></textarea>
+          </div>
+          <div class="editor-output">
+              <iframe id="output"></iframe>
+          </div>
+      </div>
+      <p class="article-recommend">Читайте больше о тегах: </p>
+      <p class="css-recommend">Подробнее о свойствах </p>
+      <textarea class="embed-code"></textarea>
+    `;
+  }
+
+  initShadowDom() {
+    this.attachShadow({ mode: 'open' });
+    this.shadowRoot.appendChild(this.template.content.cloneNode(true));
+  }
+
+  initElements() {
+    this.htmlInput = this.shadowRoot.getElementById('htmlInput');
+    this.cssInput = this.shadowRoot.getElementById('cssInput');
+    this.output = this.shadowRoot.getElementById('output');
+    this.articleRecommend = this.shadowRoot.querySelector('.article-recommend');
+    this.cssRecommend = this.shadowRoot.querySelector('.css-recommend');
+  }
+
+  connectedCallback() {
+    this.initEventListeners();
+    this.updateOutput();
+    this.updateArticleRecommend()
+    this.updateEmbedCode();
+    this.initMediaQuery();
+    // Sync radio button values with active view
+    const activeView = this.getAttribute('active-view');
+    this.shadowRoot.querySelector(`input[data-view="${activeView}"]`).checked = true;
+  }
+  
+
+  initEventListeners() {
+    const radioButtons = this.shadowRoot.querySelectorAll('.radio-button__input');
+    radioButtons.forEach((radioButton) => {
+      radioButton.addEventListener('change', () => {
+        this.setActiveView(radioButton.dataset.view);
+      });
+    });
+
+    this.htmlInput.addEventListener('keyup', () => {
+      this.updateOutput();
+      this.updateArticleRecommend();
+      this.updateEmbedCode();
+    });
+    this.cssInput.addEventListener('keyup', () => {
+      this.updateOutput();
+      this.updateCSSRecommend();
+      this.updateEmbedCode();
+    });
+
+    
+  }
+
+  initMediaQuery() {
+    const style = document.createElement('style');
+    style.textContent = `
+      @media (max-width: 768px) {
+          .editor-input {
+              height: 300px;
+          }
+          .editor-container {
+              flex-direction: column;
+              height: auto;
+          }
+          .editor-input{
+              height: 600px;
+          }
+      }
+    `;
+    this.shadowRoot.appendChild(style);
+  }
+
+  updateOutput() {
+    let htmlValue = this.htmlInput.value;
+    let cssValue = this.cssInput.value;
+
+    const scriptTagRegex = /<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi;
+    htmlValue = htmlValue.replace(scriptTagRegex, '');
+    cssValue = cssValue.replace(scriptTagRegex, '');
+
+    const css = `<style>${cssValue}</style>`;
+    const frameDoc = this.output.contentDocument || this.output.contentWindow.document;
+    frameDoc.open();
+    frameDoc.write(htmlValue + css);
+    frameDoc.close();
+  }
+
+  updateArticleRecommend() {
+    const htmlValue = this.htmlInput.value;
+    const tagRegex = /<([a-z][a-z0-9]*)\b[^>]*>/gi;
+    let match;
+    let recommendations = '';
+    let hasTags = false;
+    
+    let uniqueTags = new Set();
+    while ((match = tagRegex.exec(htmlValue)) !== null) {
+      hasTags = true;
+      uniqueTags.add(match[1]);
+    }
+    
+    recommendations += uniqueTags.size > 1 ? 'Узнайте больше о тегах ' : 'Узнайте больше о теге ';
+    for(let tag of uniqueTags) {
+      const url = `https://htmlacademy.ru/blog/html-tags/${tag}`;
+      recommendations += `<code><<a href="${url}">${tag}</a>></code> `;
+    }
+  
+    if(hasTags){
+      this.articleRecommend.innerHTML = recommendations;
+    } else {
+      this.articleRecommend.innerHTML = '';
+    }
+  }
+  
+  updateCSSRecommend() {
+    const cssValue = this.cssInput.value;
+    const cssProperties = {
+      'transform': 'https://htmlacademy.ru/blog/css/transform-demo',
+      'background-image': 'https://htmlacademy.ru/blog/css/background-image',
+      'flex': 'https://htmlacademy.ru/blog/css/css-flex',
+      'grid': 'https://htmlacademy.ru/blog/css/display-grid',
+      'transition': 'https://htmlacademy.ru/blog/css/transition',
+      'overflow': 'https://htmlacademy.ru/blog/css/overflow',
+      'display': 'https://htmlacademy.ru/blog/css/display',
+      'filter': 'https://htmlacademy.ru/blog/css/filter',
+      'width': 'https://htmlacademy.ru/blog/css/width',
+      'background': 'https://htmlacademy.ru/blog/css/css-background',
+      'color': 'https://htmlacademy.ru/blog/css/color',
+      'position': 'https://htmlacademy.ru/blog/css/position',
+      ':hover': 'https://htmlacademy.ru/blog/css/hover-focus-active',
+      ':focus': 'https://htmlacademy.ru/blog/css/hover-focus-active',
+      ':active': 'https://htmlacademy.ru/blog/css/hover-focus-active',
+      'box-shadow': 'https://htmlacademy.ru/blog/css/box-shadow-tool',
+      'bold': 'https://htmlacademy.ru/blog/css/bold-text-in-css',
+      'font-weight': 'https://htmlacademy.ru/blog/css/bold-text-in-css',
+      'height': 'https://htmlacademy.ru/blog/css/css-height',
+      'padding': 'https://htmlacademy.ru/blog/css/margin-vs-padding',
+      'margin': 'https://htmlacademy.ru/blog/css/margin-vs-padding',
+      'text-decoration': 'https://htmlacademy.ru/blog/css/text-decoration',
+      'visibility': 'https://htmlacademy.ru/blog/css/short-12'
+    };
+    
+    let recommendations = '';
+    let hasProperties = false;
+    let propertiesFound = [];
+  
+    for (let property in cssProperties) {
+      let regex = new RegExp(`\\b${property}\\b`, 'gi');
+      if (cssValue.match(regex)) {
+        hasProperties = true;
+        propertiesFound.push(`<code><a href="${cssProperties[property]}">${property}</a></code>`);
+      }
+    }
+  
+    recommendations += propertiesFound.length > 1 ? 'Подробнее о свойствах ' : 'Подробнее о свойстве ';
+    recommendations += propertiesFound.join(' ');
+  
+    if (hasProperties) {
+      this.cssRecommend.innerHTML = recommendations;
+    } else {
+      this.cssRecommend.innerHTML = '';
+    }
+  }
+
+  setActiveView(view) {
+    switch(view) {
+      case 'html':
+        this.htmlInput.style.display = 'block';
+        this.cssInput.style.display = 'none';
+        break;
+      case 'css':
+        this.htmlInput.style.display = 'none';
+        this.cssInput.style.display = 'block';
+        break;
+      default:
+        // Default to HTML view if active view is not set
+        this.htmlInput.style.display = 'block';
+        this.cssInput.style.display = 'none';
+        break;
+    }
+    // Sync radio button values with active view
+    this.shadowRoot.querySelector(`input[data-view="${view}"]`).checked = true;
+  }
+  
+
+  static get observedAttributes() {
+    return ['html', 'css', 'active-view', 'embed'];
+  }
+
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === 'html') {
+      this.htmlInput.value = newValue;
+      this.updateArticleRecommend();
+    } else if (name === 'css') {
+      this.cssInput.value = newValue;
+      this.updateCSSRecommend();
+    } else if (name === 'active-view') {
+      this.setActiveView(newValue);
+    } else if (name === 'embed') {
+      this.updateEmbedCode();
+    }
+    this.updateOutput();
+  }
+
+  updateEmbedCode() {
+    const embedValue = this.getAttribute('embed');
+    const embedCodeElement = this.shadowRoot.querySelector('.embed-code');
+
+    if (embedValue === 'true') {
+        let htmlValue = this.htmlInput.value.replace(/"/g, "'");
+        let cssValue = this.cssInput.value.replace(/"/g, "'");
+
+        // Replace line breaks with a placeholder
+        htmlValue = htmlValue.replace(/(\r\n|\n|\r){2,}/g, '\\n');
+        cssValue = cssValue.replace(/(\r\n|\n|\r){2,}/g, '\\n');
+
+        let embedCode = `<script async src="https://vir-lab.ru/my-editor.js"></script>
+<code-editor embed="false" active-view="css" html="${htmlValue}" css="${cssValue}"></code-editor>`;
+
+        // Replace < and > with their HTML entities in html attribute
+        embedCode = embedCode.replace(/html="([^"]*)"/g, function(match, p1) {
+            return 'html="' + p1.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '"';
+        });
+
+        embedCodeElement.textContent = embedCode.replace(/\\n/g, '\n'); // replace placeholder with actual line break
+        embedCodeElement.style.display = 'block'; 
+    } else {
+        embedCodeElement.textContent = '';
+        embedCodeElement.style.display = 'none'; 
+    }
+}
+  
+}
+
+window.customElements.define('code-editor', CodeEditor);

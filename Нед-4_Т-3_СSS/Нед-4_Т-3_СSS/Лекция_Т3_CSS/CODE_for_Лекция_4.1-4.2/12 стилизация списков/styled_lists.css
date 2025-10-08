@@ -1,0 +1,20 @@
+.markertype {
+  list-style-type: hebrew;
+}
+
+.markerposition {
+  list-style-position: inside;
+}
+
+.imagemarker {
+  list-style-image: url('images/pointer.png');
+  margin-left: 300px;
+}
+
+.united {
+  list-style: square outside;
+}
+
+.nomarker {
+  list-style-type: none;
+}
