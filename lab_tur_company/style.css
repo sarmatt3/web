@@ -116,6 +116,7 @@ input, textarea, #button{
     height: auto;
     border-radius: 15px;
     margin: 5px;
+    transition: all 0.5s;
 }
 .tour a{
     background-color: #0008ff;
@@ -123,6 +124,7 @@ input, textarea, #button{
     border-radius: 15px;
     padding: 5px 10px 5px 10px;
     margin: 15px;
+    transition: all 0.5s;
 }
 
 #button:hover{
@@ -132,4 +134,10 @@ input, textarea, #button{
 
 nav a:hover{
     color: #000000;
+}
+
+.tour a:hover{
+    color: #0008ff;
+    background-color: #ffffff00;
+    border: 2px solid #0008ff;
 }
